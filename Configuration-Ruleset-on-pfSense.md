@@ -6,7 +6,7 @@ This manual provides a step-by-step guide to configure the **julioliraup/Antiphi
 
 To add the custom antiphishing list, you must insert the ruleset URL into the extra rules configuration field.
 
-<img width="1360" height="656" alt="pfSense home arpa - Services Suricata Global Settings Antiphishing" src="https://github.com/user-attachments/assets/f9182948-3a9a-4aed-ac23-c978408e3061" />
+<img alt="pfSense home arpa - Services Suricata Global Settings Antiphishing" src="https://github.com/user-attachments/assets/f9182948-3a9a-4aed-ac23-c978408e3061" />
 
 > *Screen snippet showing the Suricata configuration page where the extra rule URL/link is added.*
 
@@ -24,7 +24,7 @@ To add the custom antiphishing list, you must insert the ruleset URL into the ex
 
 After adding the external link, you must trigger a manual update to download the new signatures.
 
-<img width="1360" height="1127" alt="Antiphishing - pfSense home arpa - Services Suricata Updates" src="https://github.com/user-attachments/assets/494cf7ed-9776-4466-8cf5-aaad0640d973" />
+<img alt="Antiphishing - pfSense home arpa - Services Suricata Updates" src="https://github.com/user-attachments/assets/494cf7ed-9776-4466-8cf5-aaad0640d973" />
 
 > *Screen snippet of the Suricata Updates tab highlighting the Update Rulesets button.*
 
@@ -40,7 +40,7 @@ After adding the external link, you must trigger a manual update to download the
 
 Once downloaded, you need to verify that the category is loaded and enabled on your interface.
 
-<img width="1360" height="656" alt="Antiphishing - pfSense home arpa - Services Suricata Interface Settings WAN - Categories" src="https://github.com/user-attachments/assets/e43d89eb-2670-48cd-a005-e27203d23380" />
+<img alt="Antiphishing - pfSense home arpa - Services Suricata Interface Settings WAN - Categories" src="https://github.com/user-attachments/assets/e43d89eb-2670-48cd-a005-e27203d23380" />
 
 > *Screen snippet of the interface Categories selection list inside Suricata.*
 
@@ -57,7 +57,7 @@ Once downloaded, you need to verify that the category is loaded and enabled on y
 
 Test the detection engine by requesting a known malicious domain included in the list.
 
-<img width="1360" height="782" alt="Antiphishing - Services Suricata Alerts" src="https://github.com/user-attachments/assets/263f49ab-c672-4fe7-90f0-33a4e15fec56" />
+<img alt="Antiphishing - Services Suricata Alerts" src="https://github.com/user-attachments/assets/263f49ab-c672-4fe7-90f0-33a4e15fec56" />
 > *Screen snippet showing a browser request to the test URL and the resulting signature alert triggered in the pfSense Alerts tab.*
 
 **Steps:**
