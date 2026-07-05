@@ -1,3 +1,6 @@
+
+<img width="1024" height="1024" alt=" guide to configure the **julioliraup/Antiphishing**" src="https://github.com/user-attachments/assets/29cdadd1-cfb3-4001-91d3-32a5ad60e61b" />
+
 This manual provides a step-by-step guide to configure the **julioliraup/Antiphishing** ruleset in Suricata on pfSense. Adding this blocklist ensures active network protection against malicious phishing domains.
 
 ---
