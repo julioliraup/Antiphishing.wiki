@@ -58,6 +58,7 @@ Once downloaded, you need to verify that the category is loaded and enabled on y
 Test the detection engine by requesting a known malicious domain included in the list.
 
 <img alt="Antiphishing - Services Suricata Alerts" src="https://github.com/user-attachments/assets/263f49ab-c672-4fe7-90f0-33a4e15fec56" />
+
 > *Screen snippet showing a browser request to the test URL and the resulting signature alert triggered in the pfSense Alerts tab.*
 
 **Steps:**
