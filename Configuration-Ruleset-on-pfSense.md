@@ -18,7 +18,9 @@ To add the custom antiphishing list, you must insert the ruleset URL into the ex
 * Click the **Edit** (pencil) icon on your desired interface.
 * Go to the **Rules** tab.
 * Look for the custom/extra rules section.
-* Paste the `julioliraup/Antiphishing` URL link into the configuration field.
+* Set a name. Ex.: `AT`
+* Paste the `https://github.com/julioliraup/Antiphishing/raw/refs/heads/main/antiphishing.rules` URL link into the configuration field.
+* Check checkbox md5
 * Click **Save**.
 
 ---
