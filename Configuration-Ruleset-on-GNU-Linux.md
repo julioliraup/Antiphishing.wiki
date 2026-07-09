@@ -1,5 +1,5 @@
+<img alt="Configuration Ruleset on GNU/Linux" src="https://github.com/user-attachments/assets/09b0939b-6f16-4bba-810b-8c3859c70152" />
 
-<img alt="Configuration Ruleset on GNU/Linux" src="https://github.com/user-attachments/assets/75afe4b4-5b7f-48ad-8577-9593d552deb0" />
 
 This manual provides a step-by-step guide to configure the **julioliraup/Antiphishing** ruleset using **suricata-update** via Command Line Interface (CLI) on GNU/Linux. Since this rule is natively included in the official index, you can activate it directly across any GNU/Linux distribution.
 
