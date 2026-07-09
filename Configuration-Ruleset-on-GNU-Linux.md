@@ -3,6 +3,8 @@
 
 This manual provides a step-by-step guide to configure the **julioliraup/Antiphishing** ruleset using **suricata-update** via Command Line Interface (CLI) on GNU/Linux. Since this rule is natively included in the official index, you can activate it directly across any GNU/Linux distribution.
 
+> For ClearOS, consider the standard CentOS structure
+
 ---
 
 ### 1. Enabling the Native Ruleset
