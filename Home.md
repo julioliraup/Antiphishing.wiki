@@ -1,3 +1,8 @@
+# Julioliraup/Antiphishing against phishing attacks
+
+The Suricata IDPS solution within julioliraup/Antiphishing provides networks with robust protection against phishing. See Antiphishing video:
+[![Antiphishing video](https://github.com/user-attachments/assets/205452e8-1c2a-4877-b2da-3e4c5582df82)](https://vimeo.com/1209361457?share=copy&fl=sv&fe=ci)
+
 # Installation guide
   <a href="https://github.com/julioliraup/Antiphishing/wiki/Configuration-Ruleset-on-GNU-Linux">
     <img height="100" alt="Configuration-Ruleset-on-GNU-Linux" src="https://github.com/user-attachments/assets/859b9e29-a650-48b2-968c-628e8c345b5b" />
