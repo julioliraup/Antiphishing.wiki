@@ -1,6 +1,7 @@
 # Julioliraup/Antiphishing against phishing attacks
 
 The Suricata IDPS solution within julioliraup/Antiphishing provides networks with robust protection against phishing. See Antiphishing Gif:
+
 ![Antiphishing video](https://github.com/user-attachments/assets/32c89d48-f88c-4983-86ff-a17b8d6dcbd9)
 
 # Installation guide
