@@ -1,5 +1,8 @@
 This guide provides step-by-step instructions on how to integrate and automate the `julioliraup/Antiphishing` ruleset into your IDSTower environment. 
 
+<img width="1376" alt="Configuration: Antiphishing Ruleset on IDSTower" src="https://github.com/user-attachments/assets/42b1dc4c-ff29-4551-98a6-2a76447a0892" />
+
+
 By following this manual, your Suricata clusters will automatically fetch high-frequency, dynamic phishing definitions (SIDs `6000000` to `6100000`) packaged directly from the repository.
 
 ---
