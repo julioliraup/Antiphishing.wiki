@@ -4,6 +4,18 @@ The Suricata IDPS solution within julioliraup/Antiphishing provides networks wit
 
 ![Antiphishing video](https://github.com/user-attachments/assets/32c89d48-f88c-4983-86ff-a17b8d6dcbd9)
 
+# General info
+The ruleset is the `antiphishing.rules` file, which contains two rules (TLS, DNS) that depend on a `phishing.lst` list. Finally, there is another file named `antiphishing.rules.md5` for integrity verification. We provide a compressed file containing these mentioned files, which are constantly updated without changing the URL (tar.gz):
+
+```
+https://github.com/julioliraup/Antiphishing/raw/refs/heads/main/antiphishing.tar.gz
+```
+Dot rules file:
+
+```
+https://github.com/julioliraup/Antiphishing/raw/refs/heads/main/antiphishing.rules
+```
+
 # Installation guide
   <a href="https://github.com/julioliraup/Antiphishing/wiki/Configuration-Ruleset-on-GNU-Linux">
     <img height="100" alt="Configuration-Ruleset-on-GNU-Linux" src="https://github.com/user-attachments/assets/859b9e29-a650-48b2-968c-628e8c345b5b" />
