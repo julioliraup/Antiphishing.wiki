@@ -36,6 +36,5 @@ https://github.com/julioliraup/Antiphishing/raw/refs/heads/main/antiphishing.rul
 ## Upcoming Guides
 
 <img height="100" alt="IPFire julioliraup/antiphishing ruleset on intrusion prevention" src="https://github.com/user-attachments/assets/a8f0e322-7d18-4219-b5fb-32188e2207a3"/>
-<img height="100" alt="OPNsense  julioliraup/antiphishing ruleset on Suricata" src="https://github.com/user-attachments/assets/551b04de-b34c-4856-85b7-1928639bc6ec" />
 
 
