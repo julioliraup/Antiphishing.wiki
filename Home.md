@@ -142,7 +142,7 @@ phishing.lst
 
 This allows the ruleset to distribute its associated dataset together with the rules instead of requiring a separate dataset declaration in `suricata.yaml`.
 
-## IPv4 Dataset
+## IPv4 Dataset `phishing_ip.lst`
 
 The IPv4 detection rules use a dedicated IPv4 dataset containing suspicious IP addresses.
 
