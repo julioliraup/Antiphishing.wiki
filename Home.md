@@ -4,7 +4,7 @@ Antiphishing is an open-source phishing intelligence and Suricata detection rule
 
 The project combines known phishing indicators, domain intelligence and Newly Registered Domain (NRD) analysis to generate detection content for DNS, TLS, HTTP and IPv4 traffic.
 
-![Antiphishing detection pipeline](https://github.com/user-attachments/assets/32c89d48-f88c-4983-86ff-a17b8d6dcbd9)
+<img height="350" alt="antiphishing work" src="https://github.com/user-attachments/assets/748967ce-4bd9-4963-9b2a-d8f635a107dd" />
 
 > **Detection engine:** Suricata  
 > **Threat intelligence:** phishing feeds, domain analysis and NRD candidate intelligence  
