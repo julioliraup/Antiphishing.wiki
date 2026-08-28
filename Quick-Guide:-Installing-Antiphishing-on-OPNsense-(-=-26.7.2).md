@@ -1,5 +1,7 @@
 <img height="400" alt="Quick Guide: Installing Antiphishing on OPNsense (>= 26.7.2)" src="https://github.com/user-attachments/assets/08319f32-2b42-4b0f-ba4a-1c7b15f120ba"/>
 
+> **CATION:** Rules type enable: HTTP and IPv4
+
 ### 1. Update the System via GUI
 1. Log into your OPNsense web interface.
 2. Navigate to **System > Firmware > Status**.
