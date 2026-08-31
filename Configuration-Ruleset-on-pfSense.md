@@ -2,9 +2,7 @@
 
 The Antiphishing ruleset uses external Suricata datasets for additional IP and domain intelligence. Because pfSense does not currently preserve the `.lst` dataset files when downloading the ruleset through its standard Suricata ruleset mechanism, the datasets must be downloaded separately.
 
-Use the following update script:
-
-[[Antiphishing dataset update script](https://gist.githubusercontent.com/julioliraup/89481fe3c1e923fac817397169cfa7b2/raw/b8486d9d453ef8990de77411616e3a4e417f1b53/antiphishing-update-datasets.sh?utm_source=chatgpt.com)](https://gist.githubusercontent.com/julioliraup/89481fe3c1e923fac817397169cfa7b2/raw/b8486d9d453ef8990de77411616e3a4e417f1b53/antiphishing-update-datasets.sh?utm_source=chatgpt.com)
+Use the following update [script](https://gist.github.com/julioliraup/89481fe3c1e923fac817397169cfa7b2)
 
 The script downloads the current datasets directly from the Antiphishing repository and stores them in:
 
