@@ -1,78 +1,88 @@
+### 4. Updating the Antiphishing Datasets
 
-<img alt=" guide to configure the **julioliraup/Antiphishing**" src="https://github.com/user-attachments/assets/29cdadd1-cfb3-4001-91d3-32a5ad60e61b" />
+The Antiphishing ruleset uses external Suricata datasets for additional IP and domain intelligence. Because pfSense does not currently preserve the `.lst` dataset files when downloading the ruleset through its standard Suricata ruleset mechanism, the datasets must be downloaded separately.
 
-This manual provides a step-by-step guide to configure the **julioliraup/Antiphishing** ruleset in Suricata on pfSense. Adding this blocklist ensures active network protection against malicious phishing domains.
+Use the following update script:
+
+[[Antiphishing dataset update script](https://gist.githubusercontent.com/julioliraup/89481fe3c1e923fac817397169cfa7b2/raw/b8486d9d453ef8990de77411616e3a4e417f1b53/antiphishing-update-datasets.sh?utm_source=chatgpt.com)](https://gist.githubusercontent.com/julioliraup/89481fe3c1e923fac817397169cfa7b2/raw/b8486d9d453ef8990de77411616e3a4e417f1b53/antiphishing-update-datasets.sh?utm_source=chatgpt.com)
+
+The script downloads the current datasets directly from the Antiphishing repository and stores them in:
+
+```text
+/usr/local/share/suricata/antiphishing-datasets/
+```
+
+It maintains the following files:
+
+```text
+phishing.lst
+phishing_ips.lst
+```
+
+You can execute the updater directly from the pfSense shell with (Diagnostics > Command prompt):
+
+```sh
+fetch -o - https://gist.githubusercontent.com/julioliraup/89481fe3c1e923fac817397169cfa7b2/raw/b8486d9d453ef8990de77411616e3a4e417f1b53/antiphishing-update-datasets.sh | sh
+```
+
+> **Important:** The update script downloads and replaces the dataset files, but **does not restart or reload Suricata**.
+
+This is intentional. pfSense/Suricata has its own service and ruleset management mechanisms, and automatically triggering a reload from an external dataset updater could interfere with normal IDS/IPS operation.
+
+If desired, the script can be scheduled to run periodically from the pfSense CLI/cron environment so that the datasets are kept up to date. The updater itself does not schedule a Suricata reload, leaving that operation under the administrator's control.
+
+After updating the datasets, reload or restart the Suricata interface according to your pfSense configuration if you need the new dataset contents to become active immediately.
+
+### 5. Verifying IPv4 Dataset Detection
+
+The following test demonstrates that the IPv4 dataset is being loaded and queried by Suricata.
+
+Use a destination IP currently present in `phishing_ips.lst` and generate traffic toward it from a monitored client.
+
+<img alt="pfSense Suricata alert showing Antiphishing IPv4 dataset detection" src="PASTE_THE_SCREENSHOT_URL_HERE" />
+
+> *Example Suricata alert showing the Antiphishing IPv4 dataset signature being triggered.*
+
+The alert should contain the Antiphishing IPv4 signature, for example:
+
+```text
+AT IP dataset - Phishing
+SID: 6000002
+```
+
+This confirms that the external `phishing_ips.lst` dataset is available to Suricata and is being evaluated by the corresponding detection rule.
+
+<img alt="Antiphishing pfSense home arpa - Services Suricata Alerts" src="https://github.com/user-attachments/assets/c08b2789-e6e5-4772-bebd-e28bfca9daf0" />
+
 
 ---
 
-### 1. Adding the Extra Ruleset
+### 6. Proof of Concept — HTTP Detection
 
-To add the custom antiphishing list, you must insert the ruleset URL into the extra rules configuration field.
-
-<img alt="pfSense home arpa - Services Suricata Global Settings Antiphishing" src="https://github.com/user-attachments/assets/f9182948-3a9a-4aed-ac23-c978408e3061" />
-
-> *Screen snippet showing the Suricata configuration page where the extra rule URL/link is added.*
-
-**Steps:**
-* Navigate to **Services** > **Suricata** > **Interfaces**.
-* Click the **Edit** (pencil) icon on your desired interface.
-* Go to the **Rules** tab.
-* Look for the custom/extra rules section.
-* Set a name. Ex.: `AT`
-* Paste the `https://github.com/julioliraup/Antiphishing/raw/refs/heads/main/antiphishing.rules` URL link into the configuration field.
-* Check checkbox md5
-* Click **Save**.
-
----
-
-### 2. Updating Rulesets
-
-After adding the external link, you must trigger a manual update to download the new signatures.
-
-<img alt="Antiphishing - pfSense home arpa - Services Suricata Updates" src="https://github.com/user-attachments/assets/494cf7ed-9776-4466-8cf5-aaad0640d973" />
-
-> *Screen snippet of the Suricata Updates tab highlighting the Update Rulesets button.*
-
-**Steps:**
-* Navigate to the **Updates** tab in the Suricata top menu.
-* Locate the **Update** section.
-* Click the **Update Rulesets** button.
-* Wait for the status indicator to show completion.
-
----
-
-### 3. Enabling Ruleset Categories
-
-Once downloaded, you need to verify that the category is loaded and enabled on your interface.
-
-<img alt="Antiphishing - pfSense home arpa - Services Suricata Interface Settings WAN - Categories" src="https://github.com/user-attachments/assets/e43d89eb-2670-48cd-a005-e27203d23380" />
-
-> *Screen snippet of the interface Categories selection list inside Suricata.*
-
-**Steps:**
-* Return to **Services** > **Suricata** > **Interfaces** and edit your interface.
-* Click on the **Categories** tab.
-* Locate the **julioliraup/Antiphishing** ruleset in the category list.
-* Check the box to enable it.
-* Click **Save** at the bottom of the page.
-
----
-
-### 4. Proof of Concept (PoC)
-
-Test the detection engine by requesting a known malicious domain included in the list.
+Test the HTTP detection layer by requesting a known malicious domain included in the Antiphishing intelligence.
 
 <img alt="Antiphishing - Services Suricata Alerts" src="https://github.com/user-attachments/assets/263f49ab-c672-4fe7-90f0-33a4e15fec56" />
 
-> *Screen snippet showing a browser request to the test URL and the resulting signature alert triggered in the pfSense Alerts tab.*
+> *Screen showing the HTTP request and the corresponding Suricata alert in pfSense.*
 
-**Steps:**
-* From a client machine behind the pfSense, request the domain: `http://ww-brasilrodovias.click`
-* Navigate to the **Alerts** tab inside Suricata on pfSense.
-* Verify that an alert has been logged for this specific HTTP request.
+From a client machine behind pfSense, request:
+
+```text
+http://ww-brasilrodovias.click
+```
+
+Then navigate to **Services > Suricata > Alerts** and verify that the request generated an Antiphishing alert.
 
 ---
 
-### 5. Conclusion
+### 7. Conclusion
 
-Now just search for the SIDs in the panel [julioliraup.github.io/AT](https://julioliraup.github.io/AT). For random information security analysis in Portuguese, access [julioliraup.github.io](https://julioliraup.github.io) and long live free software!
+The pfSense integration currently combines the standard Antiphishing HTTP signatures with the separately maintained IPv4 intelligence dataset.
+
+The dataset updater is intentionally independent from the Suricata service lifecycle. This allows administrators to update the intelligence without an unexpected IDS/IPS reload and leaves service management under pfSense's control.
+
+You can search for individual SIDs and inspect their metadata in the [[Antiphishing Dashboard](https://julioliraup.github.io/AT)](https://julioliraup.github.io/AT).
+
+For information security analysis and project updates in Portuguese, visit [[julioliraup.github.io](https://julioliraup.github.io/)](https://julioliraup.github.io).
+
+Long live free and open-source software!
