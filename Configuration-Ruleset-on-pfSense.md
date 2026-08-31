@@ -79,8 +79,8 @@ The pfSense integration currently combines the standard Antiphishing HTTP signat
 
 The dataset updater is intentionally independent from the Suricata service lifecycle. This allows administrators to update the intelligence without an unexpected IDS/IPS reload and leaves service management under pfSense's control.
 
-You can search for individual SIDs and inspect their metadata in the [[Antiphishing Dashboard](https://julioliraup.github.io/AT)](https://julioliraup.github.io/AT).
+You can search for individual SIDs and inspect their metadata in the [Antiphishing Dashboard](https://julioliraup.github.io/AT)
 
-For information security analysis and project updates in Portuguese, visit [[julioliraup.github.io](https://julioliraup.github.io/)](https://julioliraup.github.io).
+For information security analysis and project updates in Portuguese, visit [julioliraup.github.io](https://julioliraup.github.io/)
 
 Long live free and open-source software!
