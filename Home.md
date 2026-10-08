@@ -246,7 +246,7 @@ Antiphishing can be deployed in different environments running Suricata.
 
 ## IPFire
 
-An IPFire integration guide is planned.
+[Configuring the Antiphishing Ruleset on IPFire](https://github.com/julioliraup/Antiphishing/wiki/Configuring-the-Antiphishing-Ruleset-on-IPFire)
 
 ---
 
